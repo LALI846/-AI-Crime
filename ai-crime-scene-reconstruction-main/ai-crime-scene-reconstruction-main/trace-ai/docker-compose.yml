@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_APP_ROLE: ${DB_APP_ROLE}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Owner account: used only by the one-off schema step below.
+      DATABASE_ADMIN_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # Runtime account: cannot update or delete audit rows.
+      DATABASE_URL: postgresql+psycopg://${DB_APP_ROLE}:${DB_APP_PASSWORD}@db:5432/${POSTGRES_DB}
+      DB_APP_ROLE: ${DB_APP_ROLE}
+      SECRET_KEY: ${SECRET_KEY}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-30}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-250}
+      BCRYPT_ROUNDS: ${BCRYPT_ROUNDS:-12}
+      EVIDENCE_DIR: /data/evidence
+      SEED_DEMO: ${SEED_DEMO:-false}
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+    command: >
+      sh -c "python -m app.db_init &&
+             if [ \"$$SEED_DEMO\" = \"true\" ]; then python -m app.seed; fi &&
+             uvicorn app.main:app_from_env --factory --host 0.0.0.0 --port 8000"
+    volumes:
+      - evidence:/data/evidence
+    ports:
+      - "8000:8000"
+
+  ui:
+    build: ./ui
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+
+volumes:
+  pgdata:
+  evidence:

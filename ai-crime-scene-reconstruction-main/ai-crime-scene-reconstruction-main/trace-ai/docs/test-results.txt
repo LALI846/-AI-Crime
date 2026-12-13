@@ -1,0 +1,83 @@
+============================= test session starts ==============================
+collecting ... collected 53 items
+
+tests/test_audit.py::test_audit_viewer_roles PASSED                      [  1%]
+tests/test_audit.py::test_audit_filters PASSED                           [  3%]
+tests/test_audit.py::test_viewing_audit_log_is_itself_audited PASSED     [  5%]
+tests/test_audit.py::test_audit_rows_cannot_be_modified_or_deleted PASSED [  7%]
+tests/test_audit.py::test_audit_has_no_update_or_delete_endpoint PASSED  [  9%]
+tests/test_audit.py::test_every_material_action_is_recorded PASSED       [ 11%]
+tests/test_audit.py::test_unhandled_errors_do_not_leak_details PASSED    [ 13%]
+tests/test_audit.py::test_security_headers PASSED                        [ 15%]
+tests/test_auth.py::test_valid_login_returns_token_and_is_audited PASSED [ 16%]
+tests/test_auth.py::test_username_is_case_insensitive PASSED             [ 18%]
+tests/test_auth.py::test_invalid_credentials_rejected_with_generic_message PASSED [ 20%]
+tests/test_auth.py::test_deactivated_account_cannot_sign_in PASSED       [ 22%]
+tests/test_auth.py::test_protected_route_requires_token PASSED           [ 24%]
+tests/test_auth.py::test_expired_token_rejected PASSED                   [ 26%]
+tests/test_auth.py::test_token_signed_with_other_key_rejected PASSED     [ 28%]
+tests/test_auth.py::test_deactivation_takes_effect_on_existing_token PASSED [ 30%]
+tests/test_auth.py::test_password_policy PASSED                          [ 32%]
+tests/test_auth.py::test_generated_temporary_password_meets_policy PASSED [ 33%]
+tests/test_auth.py::test_change_password_flow PASSED                     [ 35%]
+tests/test_auth.py::test_password_is_stored_hashed PASSED                [ 37%]
+tests/test_cases.py::test_full_case_lifecycle PASSED                     [ 39%]
+tests/test_cases.py::test_search_filter_and_isolation PASSED             [ 41%]
+tests/test_cases.py::test_supervisor_reads_everything_but_cannot_edit PASSED [ 43%]
+tests/test_cases.py::test_investigator_cannot_touch_someone_elses_case PASSED [ 45%]
+tests/test_cases.py::test_administrator_has_no_case_access PASSED        [ 47%]
+tests/test_cases.py::test_missing_case_is_404_and_input_validated PASSED [ 49%]
+tests/test_cases.py::test_injection_style_input_is_inert PASSED          [ 50%]
+tests/test_cases.py::test_last_update_follows_changes_not_views PASSED   [ 52%]
+tests/test_evidence.py::test_upload_csv_json_jpg_with_sha256 PASSED      [ 54%]
+tests/test_evidence.py::test_original_is_preserved_unaltered_and_read_only PASSED [ 56%]
+tests/test_evidence.py::test_rejects_unsupported_oversized_and_corrupted PASSED [ 58%]
+tests/test_evidence.py::test_rejection_message_does_not_leak_server_details PASSED [ 60%]
+tests/test_evidence.py::test_oversized_declared_length_rejected_early PASSED [ 62%]
+tests/test_evidence.py::test_path_traversal_filename_is_harmless PASSED  [ 64%]
+tests/test_evidence.py::test_verify_detects_untouched_altered_and_missing PASSED [ 66%]
+tests/test_evidence.py::test_evidence_access_control PASSED              [ 67%]
+tests/test_evidence.py::test_cannot_upload_to_closed_case PASSED         [ 69%]
+tests/test_migrations.py::test_migrations_match_models PASSED            [ 71%]
+tests/test_migrations.py::test_migrating_twice_is_safe PASSED            [ 73%]
+tests/test_setup.py::test_all_six_tables_exist PASSED                    [ 75%]
+tests/test_setup.py::test_secret_key_is_required_and_long_enough PASSED  [ 77%]
+tests/test_setup.py::test_seed_creates_demo_accounts_once PASSED         [ 79%]
+tests/test_setup.py::test_seed_rejects_weak_password PASSED              [ 81%]
+tests/test_setup.py::test_grants_are_skipped_outside_postgres PASSED     [ 83%]
+tests/test_users.py::test_admin_creates_user_with_temporary_password PASSED [ 84%]
+tests/test_users.py::test_create_user_validates_input PASSED             [ 86%]
+tests/test_users.py::test_duplicate_username_conflict PASSED             [ 88%]
+tests/test_users.py::test_role_change_is_effective_and_audited PASSED    [ 90%]
+tests/test_users.py::test_admin_cannot_lock_themselves_out PASSED        [ 92%]
+tests/test_users.py::test_reset_password_issues_one_time_password PASSED [ 94%]
+tests/test_users.py::test_deactivate_and_reactivate PASSED               [ 96%]
+tests/test_users.py::test_non_admins_cannot_use_user_administration PASSED [ 98%]
+tests/test_users.py::test_unknown_user_404 PASSED                        [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.13.13-final-0 _______________
+
+Name                       Stmts   Miss  Cover
+----------------------------------------------
+app/__init__.py                0      0   100%
+app/audit.py                  29      0   100%
+app/config.py                 24      1    96%
+app/database.py               16      1    94%
+app/db_init.py                44      9    80%
+app/deps.py                   58      0   100%
+app/main.py                   43      1    98%
+app/models.py                 93      0   100%
+app/routers/__init__.py        0      0   100%
+app/routers/audit_log.py      22      1    95%
+app/routers/auth.py           38      0   100%
+app/routers/cases.py          70      0   100%
+app/routers/evidence.py       53      5    91%
+app/routers/users.py          56      1    98%
+app/schemas.py                93      2    98%
+app/security.py               50      3    94%
+app/seed.py                   31      8    74%
+app/storage.py                96      3    97%
+----------------------------------------------
+TOTAL                        816     35    96%
+============================== 53 passed in 2.73s ==============================
